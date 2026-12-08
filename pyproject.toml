@@ -1,0 +1,11 @@
+[project]
+name = "synergai-sans-decoder"
+version = "1.0.0"
+description = "Non-OCR TrueType contour verifier and Firecrawl-compatible local API for cipher-font PDFs and web pages."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+fast = ["numpy>=1.24"]

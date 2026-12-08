@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "domain_5a_api_security_and_fuzz": {
+    "ssrf_scheme_blocking": [
+      {
+        "url": "file:///etc/passwd",
+        "scrape_status": 400,
+        "crawl_blocked": true,
+        "blocked": true,
+        "leaked_file": false
+      },
+      {
+        "url": "ftp://127.0.0.1/secret",
+        "scrape_status": 400,
+        "crawl_blocked": true,
+        "blocked": true,
+        "leaked_file": false
+      },
+      {
+        "url": "gopher://127.0.0.1:80/",
+        "scrape_status": 400,
+        "crawl_blocked": true,
+        "blocked": true,
+        "leaked_file": false
+      },
+      {
+        "url": "javascript:alert(1)",
+        "scrape_status": 400,
+        "crawl_blocked": true,
+        "blocked": true,
+        "leaked_file": false
+      }
+    ],
+    "tdm_evasion_variants": [
+      {
+        "variant": "uppercase_meta",
+        "blocked_by_tdm_policy": true,
+        "tdm_detected": true
+      },
+      {
+        "variant": "single_quotes",
+        "blocked_by_tdm_policy": true,
+        "tdm_detected": true
+      },
+      {
+        "variant": "reversed_attrs",
+        "blocked_by_tdm_policy": true,
+        "tdm_detected": true
+      }
+    ],
+    "crawl_cycle_and_origin_guard": {
+      "status": 200,
+      "total_pages": 2,
+      "escaped_origin": false,
+      "bounded_passed": true
+    },
+    "hostile_input_fuzzing": [
+      {
+        "case": "empty_body",
+        "http_status": 400,
+        "handled_cleanly": true
+      },
+      {
+        "case": "invalid_json",
+        "http_status": 400,
+        "handled_cleanly": true
+      },
+      {
+        "case": "missing_fields_scrape",
+        "http_status": 400,
+        "handled_cleanly": true
+      },
+      {
+        "case": "missing_fields_decode",
+        "http_status": 400,
+        "handled_cleanly": true
+      },
+      {
+        "case": "bad_base64_decode",
+        "http_status": 500,
+        "handled_cleanly": true
+      },
+      {
+        "case": "corrupt_pdf_decode",
+        "http_status": 500,
+        "handled_cleanly": true
+      }
+    ],
+    "concurrency_20_threads_passed": 20,
+    "server_alive_after_storm": true
+  },
+  "domain_5b_adversarial_font_countermeasures": {
+    "jitter_sweep_upm": [
+      {
+        "countermeasure": "jitter_+-2_current_sans_ai_4.5.8",
+        "total_glyphs": 76,
+        "exact_assignment_pct": 100.0,
+        "accepted_exact_pct": 100.0,
+        "false_accepts": 0,
+        "max_chamfer_upm": 1.64
+      },
+      {
+        "countermeasure": "jitter_+-5_upm",
+        "total_glyphs": 76,
+        "exact_assignment_pct": 100.0,
+        "accepted_exact_pct": 100.0,
+        "false_accepts": 0,
+        "max_chamfer_upm": 3.99
+      },
+      {
+        "countermeasure": "jitter_+-10_upm",
+        "total_glyphs": 76,
+        "exact_assignment_pct": 100.0,
+        "accepted_exact_pct": 97.4,
+        "false_accepts": 0,
+        "max_chamfer_upm": 6.74
+      },
+      {
+        "countermeasure": "jitter_+-20_upm",
+        "total_glyphs": 76,
+        "exact_assignment_pct": 100.0,
+        "accepted_exact_pct": 0.0,
+        "false_accepts": 0,
+        "max_chamfer_upm": 11.07
+      },
+      {
+        "countermeasure": "jitter_+-35_upm",
+        "total_glyphs": 76,
+        "exact_assignment_pct": 100.0,
+        "accepted_exact_pct": 0.0,
+        "false_accepts": 0,
+        "max_chamfer_upm": 17.1
+      },
+      {
+        "countermeasure": "jitter_+-50_upm",
+        "total_glyphs": 76,
+        "exact_assignment_pct": 85.5,
+        "accepted_exact_pct": 0.0,
+        "false_accepts": 0,
+        "max_chamfer_upm": 41.88
+      }
+    ],
+    "scale_sweep_pct": [
+      {
+        "countermeasure": "scale_+-5_pct",
+        "total_glyphs": 76,
+        "exact_assignment_pct": 100.0,
+        "accepted_exact_pct": 71.1,
+        "false_accepts": 0,
+        "max_chamfer_upm": 10.82
+      },
+      {
+        "countermeasure": "scale_+-10_pct",
+        "total_glyphs": 76,
+        "exact_assignment_pct": 100.0,
+        "accepted_exact_pct": 31.6,
+        "false_accepts": 0,
+        "max_chamfer_upm": 19.96
+      },
+      {
+        "countermeasure": "scale_+-20_pct",
+        "total_glyphs": 76,
+        "exact_assignment_pct": 89.5,
+        "accepted_exact_pct": 14.5,
+        "false_accepts": 0,
+        "max_chamfer_upm": 48.99
+      }
+    ],
+    "rotation_sweep_deg": [
+      {
+        "countermeasure": "rotate_+-3_deg",
+        "total_glyphs": 76,
+        "exact_assignment_pct": 100.0,
+        "accepted_exact_pct": 92.1,
+        "false_accepts": 0,
+        "max_chamfer_upm": 9.01
+      },
+      {
+        "countermeasure": "rotate_+-8_deg",
+        "total_glyphs": 76,
+        "exact_assignment_pct": 100.0,
+        "accepted_exact_pct": 40.8,
+        "false_accepts": 0,
+        "max_chamfer_upm": 19.38
+      },
+      {
+        "countermeasure": "rotate_+-15_deg",
+        "total_glyphs": 76,
+        "exact_assignment_pct": 78.9,
+        "accepted_exact_pct": 17.1,
+        "false_accepts": 0,
+        "max_chamfer_upm": 60.96
+      }
+    ]
+  }
+}

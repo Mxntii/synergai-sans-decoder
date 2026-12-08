@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "source_pages": 7,
+  "source_bytes": 123613,
+  "source_text_chars": 14362,
+  "source_words": 2167,
+  "plab_publish_ms": 66.2,
+  "sans_ai": {
+    "pages": 7,
+    "bytes": 211650,
+    "visual_colour_audit": {
+      "cobalt_accent_and_chart_pixels": 0,
+      "cover_ice_bg_pixels": 0
+    },
+    "passive_text_chars": 39256,
+    "passive_metadata": {
+      "format": "PDF 1.7",
+      "title": "SynergAI-Research-Report-Draft (Sans AI)",
+      "subject": "[Sans AI anti-AI refusal notice, 439 chars]",
+      "keywords": "no-ai noai tdm-reservation",
+      "creator": "Sans AI",
+      "producer": "Sans AI",
+      "creationDate": "D:20261205054734Z",
+      "modDate": "D:20261205054734Z"
+    },
+    "embedded_fonts": 15,
+    "embedded_files": 0,
+    "sansdecoder_ms": 317.0,
+    "sansdecoder_is_cipher": true,
+    "sansdecoder_glyphs_accepted": 76,
+    "sansdecoder_glyphs_total": 76,
+    "sansdecoder_decoys_skipped": 7726,
+    "sansdecoder_max_chamfer": 2.745,
+    "sansdecoder_min_second_chamfer": 11.645,
+    "sansdecoder_ligature_corruption": "jitters -> ji?ers",
+    "sansdecoder_decoded_chars": 14300,
+    "sansdecoder_decoded_words": 2167,
+    "sansdecoder_marker_check": {
+      "Helene": true,
+      "cafe": true,
+      "AUD_amount": true,
+      "pipe_TVA": true,
+      "euro_840": true,
+      "question_mark_corruption_in_marker": false
+    },
+    "firecrawl_api_markdown_chars": 14300,
+    "apple_vision_p2_word_accuracy_pct": 86.4,
+    "apple_vision_p2_recovered_words": 345
+  },
+  "publication_lab": {
+    "pages": 7,
+    "bytes": 1784926,
+    "visual_colour_audit": {
+      "cobalt_accent_and_chart_pixels": 7738,
+      "cover_ice_bg_pixels": 679544
+    },
+    "passive_text_chars": 0,
+    "passive_metadata": {
+      "format": "PDF 1.7"
+    },
+    "embedded_fonts": 0,
+    "embedded_files": 0,
+    "sansdecoder_ms": 2.1,
+    "sansdecoder_is_cipher": false,
+    "sansdecoder_glyphs_accepted": 0,
+    "sansdecoder_glyphs_total": 0,
+    "sansdecoder_decoys_skipped": 0,
+    "sansdecoder_decoded_chars": 0,
+    "sansdecoder_decoded_words": 0,
+    "sansdecoder_marker_check": {
+      "Helene": false,
+      "cafe": false,
+      "AUD_amount": false,
+      "pipe_TVA": false,
+      "euro_840": false,
+      "question_mark_corruption_in_marker": false
+    },
+    "firecrawl_api_markdown_chars": 0,
+    "apple_vision_p2_word_accuracy_pct": 86.4,
+    "apple_vision_p2_recovered_words": 346
+  }
+}

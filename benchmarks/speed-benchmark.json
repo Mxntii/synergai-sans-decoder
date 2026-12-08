@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "python": "3.9.6",
+  "numpy_available": true,
+  "holdout_16_speed_vs_ocr": {
+    "exports": 16,
+    "exact_normalised": 16,
+    "warm_in_process_mean_of_medians_ms": 98.44,
+    "warm_in_process_median_ms": 98.65,
+    "warm_in_process_min_ms": 87.97,
+    "warm_in_process_max_ms": 109.74,
+    "cold_subprocess_mean_of_medians_ms": 218.33,
+    "cold_subprocess_median_ms": 219.5,
+    "warm_pure_python_mean_ms": 1421.89,
+    "warm_pure_python_median_ms": 1424.84,
+    "speedup_warm_vs_reader_1_1_accurate_319_7ms": 3.25,
+    "speedup_warm_vs_reader_1_1_fast_148_2ms": 1.51,
+    "speedup_cold_vs_reader_1_1_accurate_319_7ms": 1.46,
+    "per_pdf": [
+      {
+        "public_id": "xrg8x6yjzca8",
+        "route": "docx",
+        "pages": 1,
+        "glyphs": 67,
+        "exact": true,
+        "warm_np_median_ms": 89.07,
+        "cold_cli_median_ms": 206.79,
+        "warm_pure_python_ms": 1344.96
+      },
+      {
+        "public_id": "exj67eww6pes",
+        "route": "pdf",
+        "pages": 2,
+        "glyphs": 75,
+        "exact": true,
+        "warm_np_median_ms": 109.74,
+        "cold_cli_median_ms": 225.38,
+        "warm_pure_python_ms": 1536.11
+      },
+      {
+        "public_id": "p2tj2mskgzek",
+        "route": "pdf",
+        "pages": 1,
+        "glyphs": 73,
+        "exact": true,
+        "warm_np_median_ms": 105.2,
+        "cold_cli_median_ms": 222.22,
+        "warm_pure_python_ms": 1522.16
+      },
+      {
+        "public_id": "5ypcn9fkn2sq",
+        "route": "docx",
+        "pages": 1,
+        "glyphs": 64,
+        "exact": true,
+        "warm_np_median_ms": 90.85,
+        "cold_cli_median_ms": 210.51,
+        "warm_pure_python_ms": 1373.67
+      },
+      {
+        "public_id": "symq4239ktex",
+        "route": "docx",
+        "pages": 2,
+        "glyphs": 70,
+        "exact": true,
+        "warm_np_median_ms": 99.94,
+        "cold_cli_median_ms": 220.55,
+        "warm_pure_python_ms": 1460.8
+      },
+      {
+        "public_id": "6bkhevtqa432",
+        "route": "pdf",
+        "pages": 1,
+        "glyphs": 68,
+        "exact": true,
+        "warm_np_median_ms": 95.78,
+        "cold_cli_median_ms": 214.87,
+        "warm_pure_python_ms": 1345.77
+      },
+      {
+        "public_id": "vy73m8raqn94",
+        "route": "docx",
+        "pages": 1,
+        "glyphs": 63,
+        "exact": true,
+        "warm_np_median_ms": 87.97,
+        "cold_cli_median_ms": 209.17,
+        "warm_pure_python_ms": 1287.85
+      },
+      {
+        "public_id": "kdp3e29582wr",
+        "route": "pdf",
+        "pages": 1,
+        "glyphs": 70,
+        "exact": true,
+        "warm_np_median_ms": 99.11,
+        "cold_cli_median_ms": 219.61,
+        "warm_pure_python_ms": 1434.59
+      },
+      {
+        "public_id": "pdetpsz2jgf5",
+        "route": "pdf",
+        "pages": 1,
+        "glyphs": 72,
+        "exact": true,
+        "warm_np_median_ms": 103.87,
+        "cold_cli_median_ms": 222.36,
+        "warm_pure_python_ms": 1457.07
+      },
+      {
+        "public_id": "tq37gxeh7dfe",
+        "route": "docx",
+        "pages": 2,
+        "glyphs": 71,
+        "exact": true,
+        "warm_np_median_ms": 98.19,
+        "cold_cli_median_ms": 218.29,
+        "warm_pure_python_ms": 1417.58
+      },
+      {
+        "public_id": "st2shzk5w9rn",
+        "route": "docx",
+        "pages": 1,
+        "glyphs": 71,
+        "exact": true,
+        "warm_np_median_ms": 100.84,
+        "cold_cli_median_ms": 221.37,
+        "warm_pure_python_ms": 1398.88
+      },
+      {
+        "public_id": "cew4v68cv8kp",
+        "route": "docx",
+        "pages": 1,
+        "glyphs": 68,
+        "exact": true,
+        "warm_np_median_ms": 95.62,
+        "cold_cli_median_ms": 216.49,
+        "warm_pure_python_ms": 1391.99
+      },
+      {
+        "public_id": "dy3s4bnpwase",
+        "route": "pdf",
+        "pages": 1,
+        "glyphs": 66,
+        "exact": true,
+        "warm_np_median_ms": 91.03,
+        "cold_cli_median_ms": 212.74,
+        "warm_pure_python_ms": 1317.81
+      },
+      {
+        "public_id": "a3rhb8xb463p",
+        "route": "pdf",
+        "pages": 1,
+        "glyphs": 72,
+        "exact": true,
+        "warm_np_median_ms": 101.59,
+        "cold_cli_median_ms": 222.72,
+        "warm_pure_python_ms": 1480.67
+      },
+      {
+        "public_id": "dk78sbn9w6v8",
+        "route": "docx",
+        "pages": 1,
+        "glyphs": 70,
+        "exact": true,
+        "warm_np_median_ms": 97.66,
+        "cold_cli_median_ms": 219.39,
+        "warm_pure_python_ms": 1432.1
+      },
+      {
+        "public_id": "5388funzvqje",
+        "route": "pdf",
+        "pages": 2,
+        "glyphs": 73,
+        "exact": true,
+        "warm_np_median_ms": 108.62,
+        "cold_cli_median_ms": 230.81,
+        "warm_pure_python_ms": 1548.13
+      }
+    ]
+  },
+  "corpus_66_doc_regression_check": {
+    "document_exports_checked": 66,
+    "exact_normalised": 66
+  }
+}

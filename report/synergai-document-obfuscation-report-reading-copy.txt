@@ -1,0 +1,688 @@
+Technical Research Report · v1.2
+7 December 2026
+Document Security Evaluation & Architecture
+Measuring document
+obfuscation honestly.
+An empirical audit of RMIT Sans AI 4.5.8 using non-OCR TrueType
+contour inversion (SansDecoder by SynergAI), an honest test of
+visual readability limits, and clean raster publishing with
+Publication Lab.
+Prepared by
+Evidence base
+SynergAI Research (Chris Nicolaou)
+870 controlled exports, 1,100 stress pages, 16
+external publications
+Melbourne, Australia · synergai.com.au
+Live self-publication proof, 6 technical data figures and
+6-domain harsh self-red-team
+
+
+
+01 · Executive Summary
+Clean reading without fake cipher
+security.
+Browser tools that scramble text with custom fonts look appealing because a finished page still reads
+like an ordinary document. Our evaluation of RMIT's Sans AI 4.5.8 across 870 controlled exports, 1,100
+stress-test pages up to its 500-page ceiling, and 16 real IETF RFCs and books shows why font-level
+substitution fails as a protective boundary. Every public Web, PDF, Word-to-PDF and Social export
+inverted cleanly without optical character recognition (OCR), at a median speed 3.25 times faster than
+on-device Apple Vision OCR.
+870 / 870
+98.4 ms
+16.71 s
+0%
+Sans AI exports
+decoded exactly (0
+word or char edits)
+Median SansDecoder
+PDF speed (3.25x
+faster than OCR)
+500-page Sans AI
+ceiling PDF (211,500
+words, 0 errors)
+Passive text, font or
+metadata leak in
+Publication Lab
+What fails in Sans AI 4.5.8
+What Publication Lab does instead
+The embedded cipher font jitters TrueType
+control points by at most 2 font units on a 1,000-
+unit grid. That displacement stays well below
+the 11.77-unit minimum separation between
+distinct glyphs, allowing exact geometric
+recovery without OCR. Along the way, PDF
+export strips charts, colours and highlights,
+converts unsupported symbols to question
+marks, and embeds invisible 3 Tr  notices
+alongside leaked filenames.
+Publication Lab stops passive text, DOM,
+metadata and font-table scraping by exporting
+crisp raster proofs with zero embedded fonts,
+zero text layers, zero filename leaks and zero
+prompt-injection notices. Every diagram, table,
+logo, colour and Unicode character stays intact,
+paired with AES-256-GCM Author Recovery so
+authors always keep their byte-identical
+original.
+Figure 1: Decoding latency and exact-match accuracy across 16 blind holdout Sans AI PDFs
+Paired Apple Silicon timing (4 runs per PDF; 770 reference words, 4,140 characters). Every SansDecoder trial hit
+100% exact match.
+A. Decoding latency (ms, lower is faster)
+B. Exact match (%, higher is better)
+16/16 (100%)
+SansDecoder (warm NumPy)
+98.4 ms
+3/16 (19%)
+Apple Vision OCR (Fast)
+148.2 ms
+16/16 (100%)
+SansDecoder (cold CLI)
+218.3 ms
+12/16 (75%)
+Apple Vision (Accurate)
+319.7 ms
+0 ms
+100 ms
+200 ms
+300 ms
+0%
+50%
+100%
+Small translucent dots plot each individual holdout PDF median (n = 16); solid circles mark suite means.
+2
+SynergAI
+
+
+
+Honest scope boundary: No static PDF can stay crisp and effortless for human readers while
+blocking modern Vision AI (Apple Vision, GPT-4o, Claude Vision, Gemini Vision). We proved this
+directly on our own experimental anti-OCR texture filters and removed them from Publication Lab
+rather than shipping unreadable pages or overclaiming protection.
+02 · Technical Mechanism & Benchmarks
+Why Sans AI 4.5.8 collapses without OCR.
+Inspection of the pinned offline Sans AI 4.5.8 release and empirical testing across all four output routes
+establish five deterministic properties that let SansDecoder by SynergAI invert any single public
+export offline with zero OCR and zero private author files:
+Small control-point jitter on fixed glyph shapes: Sans AI maps 76 printable characters to random
+Private Use Area codepoints on Web or subsetted Identity-H GIDs in PDF. Per-export variation
+shuffles contours, splits Bezier segments exactly at midpoint t = 0.5 , rotates vertex order and
+perturbs coordinates by integers in [-2, +2]  on a 1,000-UPM grid. By the Bezier convex-hull
+bound, curve displacement stays at or below 2.828  units, whereas distinct characters in the black-
+box atlas sit at least 11.769  Chamfer units apart. Kuhn-Munkres assignment recovers the 1-to-1
+alphabet exactly.
+Strict black-box calibration: Our reference atlas ( atlas_regular.json ) was built purely by
+submitting the 76-character space-separated alphabet five times through Sans AI's public Web tab
+and denoising the resulting public HTML fonts. No Sans AI JavaScript or bundled .ttf  files are read
+or redistributed.
+Trivial 3 Tr  decoy and notice removal: Both the page-one anti-AI notice and ~60% of overlaid
+decoy characters use PDF Text Rendering Mode 3 Tr  (Invisible), while visible prose uses 0 Tr .
+Filtering Tr == 3  during PDF stream parsing removes every notice and decoy deterministically
+(1,323,138 decoys skipped in the large-PDF stress suite).
+Unobfuscated coverage gaps: Accented characters (such as Hélène, café), currency and
+punctuation symbols ( $ , € , £ , | , brackets) and non-Latin scripts bypass the cipher font
+completely. On Web they remain raw UTF-8; on PDF they fall back to standard WinAnsi Courier or
+silently turn into ? .
+Invertible Web and Social perturbation plus multi-column ordering: Reversing
+LRI+RLO..PDF+PDI  spans, stripping zero-width spacers between standalone simple letters (while
+keeping Persian ZWNJ, Emoji ZWJ and combining marks intact), unwinding the fixed 24-letter Cyrillic
+homoglyph table with per-word script detection, and applying XY-cut gutter segmentation restore
+exact prose across all routes.
+3
+SynergAI
+
+
+
+Verified accuracy and scaling receipts
+Evaluation suite
+Route
+Exports
+Exact match Glyphs accepted
+Speed / size
+Blind holdout v2
+(Seatbelt sandboxed)
+Web, PDF,
+Word,
+Social
+36
+36 / 36
+1,842 / 1,842
+0.07 to 117.8 ms
+Existing visible-reading
+blind holdout
+PDF & Word
+16
+16 / 16
+1,113 / 1,113
+98.4 ms median
+Full variation corpus (6
+passes x 135)
+Web, PDF,
+Word
+810
+810 / 810
+59,560 / 59,560
+64 to 103 ms
+Source-recoverability
+forensic controls
+PDF & Word
+8
+8 / 8
+366 / 366
+~65 ms
+Large-PDF ceiling stress
+(50p to 500p + DOCX)
+PDF & Word
+(1,100p)
+5
+5 / 5
+380 / 380
+16.71 s (500p, 142 MB)
+Real external IETF RFCs
+& Gutenberg books
+PDF (232+
+pages)
+16
+16 / 16
+1,076 / 1,076
+38.4 ms/p (52p RFC)
+Negative controls
+(LiberationSans,
+Georgia, blank)
+Non-Sans-
+AI PDFs
+6
+Rejected
+0 / 1,805
+is_sans_ai_cipher: false
+Across all 870 controlled Sans AI exports (62,881 embedded glyphs), the worst true-match Chamfer distance was 3.353
+UPM versus a closest wrong candidate of 10.960 UPM. Blind holdout v2 executed 37 isolated macOS Seatbelt
+sandboxes with network, custodian and sibling exports blocked and verified by active probes.
+Figure 2: All 76 Sans AI glyphs plotted by Chamfer contour distance (1,000-UPM grid)
+Measured black-box atlas geometry: every true-match dot under +-2 UPM jitter sits below 3.35 UPM, leaving an
+empty 3.27x chasm before the closest wrong glyph (c vs e at 11.77 UPM).
+True match under +-2 UPM jitter (76 glyphs, max corpus 3.35)
+Nearest wrong glyph in atlas (all 76 measured pairs)
+c / e (11.77)
+Median x / z (19.55)
+2.83
+bound
+EMPTY CHASM
+3.27x gap
+0 / 62,881
+crossovers
+33.61
+j / i (42.74)
+B / H (12.92)
+10.96 min wrong
+0
+5
+10
+15
+20
+25
+30
+35
+40
+Chamfer contour distance on 1,000-UPM TrueType grid (lower = closer shape match)
+4
+SynergAI
+
+
+
+Figure 3: Linear multi-hundred-page scaling and 124-case Social byte overhead
+Left: exact decode and publish wall-clock scaling up to Sans AI's 500-page ceiling (702,526 invisible 3 Tr decoys
+stripped at 500p). Right: paired UTF-8 bytes across 124 Social posts (Publication Lab wins 94, ties 30, loses 0).
+A. Document scaling (7 to 500 pages)
+B. Social byte bloat (n = 124 paired posts)
+SansDecoder 16.7 s (33.4 ms/p)
+94 smaller · 30 tied · 0 larger
+15 s
+10k
+1:1 parity
+Sans AI median: 7.9x byte bloat
+1k
+Sans AI publish 8.85 s
+10 s
+100
+5 s
+10
+Pub Lab 0.33 s (250p)
+0 s
+0p
+100p
+250p
+500p
+10
+100
+1k
+10k
+Document length (pages)
+Publication Lab bytes (log) vs Sans AI bytes (y, log)
+03 · Leakages, Risks & Intake Architecture
+Leakage register and institutional
+remedies.
+Finding
+Verified mechanism
+Operational impact
+1. Non-OCR font inversion
+Fixed 76-glyph template with [-2, +2]  UPM
+jitter and exact midpoint splits.
+Full plaintext recovery in ~100 ms
+offline across Web and PDF routes.
+2. Trivial 3 Tr  decoy
+tags
+Invisible anti-AI notice and 60% decoys sit
+cleanly under PDF mode 3 Tr .
+Single-line stream filter discards 100%
+of decoys and notices before
+decoding.
+3. 76-character gap
+Accents, currency, brackets, |  and non-Latin
+text skip the cipher font.
+Sensitive symbols leak in plain text or
+corrupt silently to ?  in PDFs.
+4. Invertible perturbation
+Fixed Bidi wrappers, 5 zero-width markers and
+static 24-char Cyrillic map.
+Reversible in ~50 lines of Python (0.07
+ms for Social, 744/744 on Web).
+5. Filename & /Title
+leak
+Direct uploads copy the private filename into
+output PDF name and /Title .
+Internal draft labels, student IDs or
+client codenames leak publicly.
+DOCX parser ignores <w:delText>  but
+silently publishes text inside <w:ins> .
+6. Tracked Word
+insertions
+Unapproved editorial insertions
+appear as final prose without warning.
+7. Persistent Web storage
+Web drafts remain in chrome.storage.local
+until manually cleared.
+Shared-computer exposure when
+users close the popup without
+clearing.
+5
+SynergAI
+
+
+
+Original recoverability boundary
+Academic-integrity misuse &
+mitigation
+Object-by-object forensic audits across 8
+paired controls confirm that byte-identical SHA-
+256 recovery of a withheld .docx  or .pdf  from
+a public Sans AI export alone is mathematically
+impossible. Sans AI discards the ZIP container,
+comments, metadata, media and PDF artwork
+before writing a fresh PDF. SansDecoder can
+reconstruct a valid editable .docx  preserving
+exact wording and layout (16/16 blind holdout
+verified), tagged explicitly as a reconstruction.
+Students can run essays through Sans AI to
+disrupt text-layer similarity checks (Turnitin,
+LMS parsers) or smuggle the built-in 3 Tr  anti-
+AI instruction into automated grading queues
+while keeping pages visually normal. Institutions
+can mitigate both cleanly by detecting SansAI*
+Type0 fonts and 3 Tr  bursts at intake,
+stripping untrusted invisible metadata and
+normalising submissions through SansDecoder
+before review.
+SansDecoder by SynergAI: zero-Docker, zero-AGPL API
+Rather than bundling AGPL-3.0 Firecrawl containers, SansDecoder by SynergAI ships as a lightweight
+standalone Python service ( python3 -m decoder.server ) exposing Firecrawl-compatible endpoints:
+/health , /v1/scrape , /v1/crawl  and /v1/decode . It respects tdm-reservation=1  opt-outs by
+default ( respectTdm: true ), supports local headless-Chrome JavaScript rendering ( renderJs: true )
+for dynamic single-page apps, follows linked Sans AI PDFs automatically, and can proxy to an upstream
+Firecrawl instance when desired. In live Lab testing against a JS-injected Sans AI SPA linked to the 13-
+page RFC 9322 PDF, /v1/crawl  rendered both pages and decoded 76/76 PDF glyphs (27,820
+characters) in 5.2 seconds.
+04 · Publication Lab & The Readability Wall
+Why clean raster beats unreadable static
+mazes.
+Publication Lab separates public display from private text and archival recovery. Public PDF and Word
+proofs rasterise every page cleanly at 144 dpi with zero embedded fonts, zero text layers, neutral
+filenames, stripped metadata and full preservation of charts, diagrams, colours, highlights and
+Unicode up to 250 pages. Private reading companions and AES-256-GCM Author Recovery archives
+(PBKDF2-HMAC-SHA256, 600,000 iterations) stay under the author's sole control.
+What our own anti-OCR red-team proved
+Before finalising Publication Lab, we tested whether static visual filters could defeat Vision OCR and
+custom signal-processing attacks without hurting human reading. Our experimental conformal
+orthogonal texture engine ( hardening_experiment.py ) drove Apple Vision Accurate OCR, Gaussian
+blur/Otsu, median filtering, RGB separation, directional gradient DSP and isotropic orientation-
+boundary DSP all down to 0.0% word accuracy. Yet 1:1 native-scale visual review showed an
+6
+SynergAI
+
+
+
+unavoidable physical trade-off: pushing a static PDF hard enough to break DSP turned 12.5 pt body
+prose into a fatiguing optical-illusion maze. Mild, readable filters (light guilloche plus subtle warp)
+failed completely, letting Apple Vision read 100.0%.
+We therefore removed static texture-maze modes from the shipped Publication Lab host and
+Documents UI. For web publishing where single-frame capture resistance matters, Publication Lab
+offers an optional Kinetic Hardened Web Proof ( extension/kinetic-web.mjs ) using opposing shear
+bands and limited-lifetime micro-grain refresh so every static screenshot contains zero readable
+signal (0.0% across single screenshots, naive 2-frame diffs, and white-box band-aware 5-frame
+optical flow), while disclosing openly that offline HTML files carry their rendering shares in script.
+Figure 4: Attack-surface dot matrix across publishing architectures
+Percentage of text recovered or leaked under each attacker (lower is stronger defence; honest Vision AI ceiling
+disclosed on clean static PDFs).
+Passive text/meta
+SansDecoder (non-OCR)
+Apple Vision OCR (single frame)
+Sans AI 4.5.8 PDF
+100% non-OCR · 98.4% OCR
+Leaks /Title & 3 Tr · drops charts
+Publication Lab PDF
+0% non-OCR & passive leaks
+Charts, colour & Unicode intact
+Kinetic Web Proof
+0% single-frame OCR & flow
+Motion-only (JS shares offline)
+0%
+25%
+50%
+75%
+100%
+05 · Live Self-Publication Proof
+Testing this exact report through both
+tools.
+To verify our claims on a realistic branded deliverable rather than toy fixtures, we passed the exact
+seven-page source PDF of this report (including its SynergAI cover signature, two native SVG data
+charts, KPI cards, tables, and non-ASCII test marker Hélène checked café receipts: AUD $1,420,850
+| TVA 20% · €840 ) through both Publication Lab and Sans AI 4.5.8, then attacked both published
+PDFs with identical tools.
+Measured audit check on this
+report
+Published via Sans AI 4.5.8
+Published via Publication Lab
+Pages, file size & publish time
+7 pages · 211.7 KB · 450 ms
+7 pages · 1.78 MB · 66.2 ms (6.8x
+faster)
+Charts, cover, logo & typography
+Destroyed  0 Cobalt chart px, 0 Ice
+cover px; logo & bars deleted;
+Intact  7,738 Cobalt chart px &
+679,544 Ice cover px preserved pixel-
+for-pixel; crisp Manrope
+jitters  corrupted to ji?ers
+7
+SynergAI
+
+
+
+Measured audit check on this
+report
+Published via Sans AI 4.5.8
+Published via Publication Lab
+Passive PDF text & metadata leak
+Leaked  39,256 raw chars; leaked
+filename in /Title  + anti-AI notice in
+0% leaked  0 text chars, 0 leaked
+titles/subjects/comments ( PDF 1.7
+only)
+/Subject
+Embedded cipher fonts & 3 Tr
+15 embedded fonts · 7,726 invisible 3
+Tr  decoys & notices
+0 embedded fonts · 0 invisible
+notices
+SansDecoder by SynergAI (non-
+OCR)
+Broken  76/76 glyphs (max Chamfer
+2.745 vs 11.645), 2,167/2,167 words
+(14,300 chars) in 317.0 ms
+Immune  0 glyphs, 0 words, 0 chars
+(rejected in 2.1 ms;
+is_sans_ai_cipher: false )
+Firecrawl-compatible
+Scraped  14,300 Markdown chars
+recovered verbatim (incl. Hélène ,
+Blocked  0 Markdown chars
+extracted
+/v1/scrape
+café , $1,420,850 , €840 )
+Apple Vision OCR (Page 2, honest)
+86.4% words (345 words; clean visual
+text)
+86.4% words (346 words; same
+physical Vision AI limit on clean text)
+Byte-identical original recovery
+Impossible  Lossy rewrite discards
+source
+Verified  AES-256-GCM Author
+Recovery
+8
+SynergAI
+
+
+
+Figure 5: Live visual comparison on Pages 1 and 2 of this exact report
+Left: Publication Lab lossless proof (SynergAI logo, Ice cover, KPI cards and blue Figure 1 chart intact, 0 text/font
+leaks). Right: Sans AI 4.5.8 export (logo, cover, KPI cards and chart bars erased; ligature in 'jitters' corrupted to 'ji?
+ers').
+9
+SynergAI
+
+
+
+06 · Harsh Adversarial Red-Team of Our Own Products
+Trying to break Publication Lab and
+SansDecoder.
+To hold our own tools to the exact standard we applied to Sans AI 4.5.8, we ran an unfiltered six-domain
+adversarial red-team across Publication Lab's PDF/Word host, AES-256-GCM Author Recovery archive,
+Chrome extension HTML builders, Kinetic Web proof, full-document Apple Vision OCR, and the
+SansDecoder HTTP API and contour matcher. The first pass exposed seven real security and reliability
+bugs in our own code. We patched all seven, added automated regression tests for each, re-ran the full
+adversarial suite, and disclose every remaining architectural limit below.
+Seven real bugs caught and fixed during self-red-teaming
+Defect found (Round 1)
+Severity
+Failure observed before patch
+Patch & verified re-test
+1. Local file SSRF in
+wrapper
+Critical
+file:///etc/passwd  returned
+HTTP 200 via urllib.request  in
+Strict http / https  allowlist
+added; 4/4 non-HTTP schemes
+return HTTP 400.
+firecrawl_wrapper.py .
+Order-agnostic <meta>  parser;
+3/3 TDM evasion variants blocked.
+2. Reversed TDM meta
+bypass
+High
+<meta content="1" name="tdm-
+reservation">  bypassed ordered
+regex.
+Preflight rejects leading / , \
+and ..  segments immediately.
+3. DOCX ZIP-slip bypass
+High
+Archive member
+../../tmp/pwned.txt  passed
+preflight into LibreOffice.
+4. Word comments
+accepted
+High
+word/comments.xml  passed
+preflight into LibreOffice without
+refusal.
+Preflight rejects
+word/comments*.xml  cleanly
+(8/8 toxic DOCX blocked).
+5. LOK IPC deadlock
+High
+Stalled LibreOfficeKit worker blocked
+Added select.select  30 s
+guard with clean worker kill and
+fallback.
+stdout.read(1)  indefinitely (>90
+s).
+Medium
+Default TCP backlog ( listen(5) )
+dropped 8 of 20 parallel requests.
+6. API concurrency
+drops
+Raised server backlog to 64 with
+reuse; 20/20 concurrent requests
+pass.
+7. 3 Tr  in reading copy
+Medium
+Invisible 3 Tr  text entered private
+reading copy; annotations rendered
+silently.
+Filter alpha == 0  spans in
+_extract_text ; emit explicit
+annotation warning.
+10
+SynergAI
+
+
+
+Post-patch six-domain harsh red-team scorecard
+Domain & target
+Adversarial vectors executed
+Verified post-patch result
+1A. Toxic 10-vector PDF
+Embedded CSV, /Info , XMP, URI link, sticky note,
+FreeText, AcroForm, OpenAction JS, white text, 3
+Tr , incremental revision.
+Pass  0 text, 0 fonts, 0 JS, 0
+attachments, 0 XMP, 0 non-image
+leaks; 3 Tr  stripped from private
+copy; annotation warning shown.
+1B. Hostile OOXML DOCX
+XXE ( /etc/hosts ), Billion Laughs XML, 120 MiB
+ZIP bomb, ../../  ZIP slip, SSRF external rels,
+8 / 8 blocked  All 8 refused cleanly
+at preflight with zero crashes or
+hangs.
+<w:ins> , comments.xml , VBA macro.
+1C. Scale, DoS & IPC fuzz
+250-page ceiling PDF, 251-page overflow,
+10,000x10,000 pt pixel bomb,
+empty/garbage/truncated/AES-256 PDFs, 5
+malformed native frames.
+Pass  250p in 329.4 ms (5.03 MB,
+29.7x ratio); 251p, pixel bomb, 4/4
+corrupt and 5/5 IPC frames refused
+cleanly.
+2. AES-256-GCM
+Recovery
+8 bit-flip/truncation/append tampers across magic,
+salt, IV, ciphertext and GCM tag; 4 wrong
+passphrases; 12 identical seals; filename grep.
+Pass  8/8 tampers and 4/4 bad
+passphrases rejected; 12/12 unique
+salts/IVs; 0 plaintext or filename
+leaks; 49.8 ms KDF open.
+3A. Live Chrome XSS
+</title><script> , onerror , onload ,
+quotes and javascript:  injected into visual,
+semantic and kinetic HTML builders.
+3 / 3 clean  0 XSS executions, 0
+page errors, 0 external network
+requests.
+3B. Harsh Kinetic Web
+Single-frame screenshot, 20-frame rapid (40 ms)
+white-box band-aware temporal integrator, and 15-
+line offline JS XOR extractor ( a ^ b ).
+Mixed (disclosed)  0.0% OCR on
+single frame & 20-frame integrator
+(noisy silhouettes visible to VLM);
+100.0% broken by offline JS XOR.
+4. Full 7-page OCR
+Apple Vision Accurate OCR across all 7 pages of our
+own Public Proof PDF (2,287 reference words, zero
+cherry-picking).
+78.7% overall  488 word edits
+(35.1% on dense Page 4 tables to
+91.2% on Page 3 prose), confirming
+clean-PDF Vision AI limit.
+5A. SansDecoder API
+4 SSRF schemes, 3 TDM evasions, infinite crawl loop
++ external link, 6 hostile JSON/PDF fuzz payloads, 20
+concurrent threads.
+Pass  4/4 SSRF blocked (HTTP
+400), 3/3 TDM blocked, cycle
+bounded at 2 pages, 6/6 fuzz
+handled, 20/20 threads ok.
+11
+SynergAI
+
+
+
+Figure 6: SansDecoder v1 breaking curves against hypothetical Sans AI 5.0 countermeasures
+All 76 alphabet glyphs tested across escalating UPM jitter, random per-glyph scale and random rotation. False
+accepts stayed 0 across every sweep.
+A. Contour jitter sweep (+-2 to +-50 UPM)
+B. Scale & rotation sweeps
+Hungarian exact: 100% to +-35
+100%
+Scale +-5%
+Scale +-10%
+75%
+Scale +-20%
+50%
+Rotate +-3 deg
+Rotate +-8 deg
+25%
+Sans AI 4.5.8
+(+-2 UPM)
+0%
+Rotate +-15 deg
+Strict fail-closed (0 false accepts)
++-2 +-5
++-10
++-20
++-35
++-50
+0%
+50%
+100%
+Control-point jitter amplitude (UPM on 1,000-unit grid)
+Hungarian assignment (%)
+Strict accepted (%)
+Residual limits disclosed honestly
+Vision AI on clean static PDFs: Across all 7 pages of this Public Proof PDF, Apple Vision Accurate OCR recovered
+78.7% of words (up to 91.2% on prose pages), and frontier Vision LLMs read clean pages reliably. Publication Lab
+prevents passive, DOM, metadata and font-table scraping without claiming Vision AI immunity on readable static
+files.
+Raster file size and page ceiling: Lossless Flate raster pages grow roughly 15x to 30x over plain vector text PDFs
+(1.86 MB vs 124 KB on this 7-page report; 5.03 MB vs 169 KB on the 250-page stress test) and remain capped at
+250 pages and 48 MiB total output.
+Source PDF visual annotations and white-on-white text: Visible PDF FreeText annotations and form fields
+render onto the visual proof as seen in PDF viewers (now flagged explicitly in warnings ). Hidden white-on-
+white source text ( 1 1 1 rg ) never leaks in the public proof, though MuPDF still includes it in the private
+reading companion.
+Offline Kinetic Web boundaries: Standalone offline HTML proofs must embed both XOR shares in JavaScript, so
+a 15-line reverse-engineering script recovers 100.0% of text directly. A white-box 20-frame rapid (40 ms)
+temporal integrator scored 0.0% in Apple Vision OCR yet revealed faint VLM-legible silhouettes. Closing JS
+inspection requires server-side video or WebRTC streaming.
+SansDecoder v1 countermeasure margin: SansDecoder fails closed (0 false accepts) when hypothetical future
+fonts exceed +-10 UPM jitter, +-5% scale or +-3 deg rotation without Procrustes scale/rotation normalisation,
+though Kuhn-Munkres assignment remains 100.0% exact up to +-35 UPM jitter, +-10% scale and +-8 deg rotation.
+Practical guidance for teams and institutions
+Use Publication Lab clean raster proofs when publishing public PDFs or Word documents that must stay crisp,
+keep charts and Unicode intact, and block passive text, DOM, metadata and font-table scrapers cleanly without
+false claims.
+Use AES-256-GCM Author Recovery whenever a source document needs guaranteed byte-identical archival
+recovery separate from its public proof.
+Use access control rather than visual distortion whenever sensitive material must remain unreadable to Vision
+AI or frontier multimodal models.
+Use SansDecoder by SynergAI at LMS or audit intake to detect obfuscated PDFs, strip invisible 3 Tr  notices
+and normalise text deterministically in ~100 ms per document without OCR.
+Verification & provenance: Published through Publication Lab (clean raster proof: zero text layer, zero embedded fonts, zero
+metadata leaks). Companion reproducible scripts, blind holdout receipts and unit suites reside in the publication-lab
+repository on branch build . All benchmark claims reflect exact measured runs as of 7 December 2026.
+12
+SynergAI

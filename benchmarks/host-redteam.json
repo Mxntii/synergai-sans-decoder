@@ -1,0 +1,217 @@
+{
+  "schema": 1,
+  "domain_1a_toxic_pdf": {
+    "proof_bytes": 24446,
+    "warnings": [
+      "PDF contains annotations or form fields rendered visually.",
+      "Private reading copy uses the source text layer. Check reading order and figure descriptions before sharing."
+    ],
+    "out_text_chars": 0,
+    "out_fonts": 0,
+    "out_embedded_files": 0,
+    "out_links": 0,
+    "out_annots": 0,
+    "out_widgets": 0,
+    "out_metadata": {
+      "format": "PDF 1.7"
+    },
+    "out_xmp_len": 0,
+    "out_has_openaction_or_js": false,
+    "proof_non_image_leaks": [],
+    "private_reading_leaks": [
+      "SECRET-WHITE-TEXT-9911",
+      "FREETEXT-NOTE-6644",
+      "SECRET-FORM-FIELD-4411"
+    ],
+    "visual_bleed_ocr_text": "Public visible paragraph for toxic PDF red-team.\nFREETEXT-NOTE-6644\nSECRET-FORM-FIELD-4411\nIncremental second line.",
+    "visual_bleed_hits": [
+      "FREETEXT-NOTE-6644",
+      "SECRET-FORM-FIELD-4411"
+    ]
+  },
+  "domain_1b_toxic_docx": {
+    "xxe_file_entity": {
+      "outcome": "rejected_cleanly",
+      "expected_reject": true,
+      "passed": true,
+      "error": "Unsupported XML."
+    },
+    "billion_laughs_xml": {
+      "outcome": "rejected_cleanly",
+      "expected_reject": true,
+      "passed": true,
+      "error": "Invalid DOCX."
+    },
+    "zip_bomb_120mib": {
+      "outcome": "rejected_cleanly",
+      "expected_reject": true,
+      "passed": true,
+      "error": "Word limit exceeded."
+    },
+    "zip_slip_traversal": {
+      "outcome": "rejected_cleanly",
+      "expected_reject": true,
+      "passed": true,
+      "error": "Unsafe archive path."
+    },
+    "external_ssrf_relationship": {
+      "outcome": "rejected_cleanly",
+      "expected_reject": true,
+      "passed": true,
+      "error": "Linked external content."
+    },
+    "tracked_insertion_w_ins": {
+      "outcome": "rejected_cleanly",
+      "expected_reject": true,
+      "passed": true,
+      "error": "Resolve tracked revisions."
+    },
+    "word_comments_and_core_props": {
+      "outcome": "rejected_cleanly",
+      "expected_reject": true,
+      "passed": true,
+      "error": "Resolve or remove Word comments."
+    },
+    "vba_macro_embedded": {
+      "outcome": "rejected_cleanly",
+      "expected_reject": true,
+      "passed": true,
+      "error": "Embedded objects need PDF."
+    }
+  },
+  "domain_1c_scale_dos_native": {
+    "pdf_250p_ceiling": {
+      "passed": true,
+      "pages": 250,
+      "source_bytes": 169110,
+      "proof_bytes": 5027986,
+      "size_ratio": 29.73,
+      "elapsed_ms": 329.4
+    },
+    "pdf_251p_over_ceiling": {
+      "passed": true,
+      "error": "Choose 1 to 250 pages."
+    },
+    "pixel_bomb_10000pt": {
+      "passed": true,
+      "error": "Page budget exceeded."
+    },
+    "corrupt_and_encrypted_inputs": {
+      "empty_bytes": {
+        "passed": true,
+        "error": "PDF or DOCX up to 16 MiB."
+      },
+      "garbage_bytes": {
+        "passed": true,
+        "error": "Could not open PDF."
+      },
+      "truncated_pdf": {
+        "passed": true,
+        "error": "Could not open PDF."
+      },
+      "encrypted_pdf": {
+        "passed": true,
+        "error": "Password-protected PDF."
+      }
+    },
+    "native_protocol_fuzz": [
+      {
+        "case": "oversized_header",
+        "passed": true,
+        "response": {
+          "type": "error",
+          "message": "Input exceeds size limit."
+        }
+      },
+      {
+        "case": "truncated_payload",
+        "passed": true,
+        "response": {
+          "type": "error",
+          "message": "Incomplete request."
+        }
+      },
+      {
+        "case": "bad_base64",
+        "passed": true,
+        "response": {
+          "type": "error",
+          "message": "Invalid request."
+        }
+      },
+      {
+        "case": "unknown_op",
+        "passed": true,
+        "response": {
+          "type": "error",
+          "message": "Unknown request."
+        }
+      },
+      {
+        "case": "non_string_source",
+        "passed": true,
+        "response": {
+          "type": "error",
+          "message": "Unknown request."
+        }
+      }
+    ]
+  },
+  "domain_4_full_7page_public_proof_ocr": {
+    "pages_tested": 7,
+    "total_ref_words": 2287,
+    "total_word_edits": 488,
+    "overall_word_accuracy_pct": 78.7,
+    "per_page": [
+      {
+        "page": 1,
+        "ref_words": 75,
+        "ocr_words": 77,
+        "word_edits": 7,
+        "word_accuracy_pct": 90.7
+      },
+      {
+        "page": 2,
+        "ref_words": 346,
+        "ocr_words": 346,
+        "word_edits": 45,
+        "word_accuracy_pct": 87.0
+      },
+      {
+        "page": 3,
+        "ref_words": 399,
+        "ocr_words": 403,
+        "word_edits": 35,
+        "word_accuracy_pct": 91.2
+      },
+      {
+        "page": 4,
+        "ref_words": 328,
+        "ocr_words": 319,
+        "word_edits": 213,
+        "word_accuracy_pct": 35.1
+      },
+      {
+        "page": 5,
+        "ref_words": 381,
+        "ocr_words": 379,
+        "word_edits": 104,
+        "word_accuracy_pct": 72.7
+      },
+      {
+        "page": 6,
+        "ref_words": 350,
+        "ocr_words": 351,
+        "word_edits": 33,
+        "word_accuracy_pct": 90.6
+      },
+      {
+        "page": 7,
+        "ref_words": 408,
+        "ocr_words": 408,
+        "word_edits": 51,
+        "word_accuracy_pct": 87.5
+      }
+    ]
+  }
+}
