@@ -43,7 +43,7 @@ We shared our full 12-page technical report and mitigation notes privately with 
 
 SansDecoder is independent open-source security research by **[SynergAI](https://synergai.com.au)** (Melbourne, Australia). We help Australian organisations redesign workflows, harden document intake and govern AI deployments across real operations.
 
-- **Interactive benchmarks and live browser playground:** [synergai.com.au/research/publication-lab](https://synergai.com.au/research/publication-lab)
+- **Interactive benchmarks and live browser playground:** [synergai.com.au/research](https://synergai.com.au/research)
 - **Cyber Defence and access governance:** [synergai.com.au/cyber-defence](https://synergai.com.au/cyber-defence)
 - **Metis sovereign operational intelligence:** [synergai.com.au/metis](https://synergai.com.au/metis)
 - **Talk to the SynergAI team:** [synergai.com.au/consultation](https://synergai.com.au/consultation)
