@@ -13,6 +13,7 @@ No third-party proprietary code or font binaries are read or redistributed. The 
 - **16.71 s** on the 500-page Sans AI ceiling PDF (`211,500` words, `702,526` invisible `3 Tr` decoys stripped, 0 errors).
 - **0 / 1,805** false glyph accepts across non-cipher negative control PDFs (`is_sans_ai_cipher: false`).
 - **36 / 36** Seatbelt-sandboxed blind holdout exports recovered with network, custodian and sibling access blocked.
+- **11-engine cross-model suite (8 December 2026):** On a blind 60-word Sans AI 4.5.8 Social perturbation payload, `Claude Opus 5.5`, `GPT-6.2-Astra`, `Gemini 4 Neon`, `Grok 4.7` and `SansDecoder` all recovered **100.0%** exact plain text (`SansDecoder` pure-JS in **0.058 ms** offline). On a frozen single frame of Publication Lab's Kinetic Web proof, Apple Vision OCR (Fast and Accurate) and all four frontier multimodal models scored **0.0%** word recovery. Full JSON receipt: `benchmarks/model-comparison-live.json`.
 
 ## Contents
 
@@ -37,6 +38,15 @@ python3 -m decoder.server --host 127.0.0.1 --port 8765
 ## Responsible disclosure
 
 We shared our full 12-page technical report and mitigation notes privately with RMIT University, TBWA\Melbourne, dotdotdash and the Australian Writers' Guild ahead of public release.
+
+## Built by SynergAI
+
+SansDecoder is independent open-source security research by **[SynergAI](https://synergai.com.au)** (Melbourne, Australia). We help Australian organisations redesign workflows, harden document intake and govern AI deployments across real operations.
+
+- **Interactive benchmarks and live browser playground:** [synergai.com.au/research/publication-lab](https://synergai.com.au/research/publication-lab/)
+- **Cyber Defence and access governance:** [synergai.com.au/cyber-defence](https://synergai.com.au/cyber-defence)
+- **Metis sovereign operational intelligence:** [synergai.com.au/metis](https://synergai.com.au/metis)
+- **Talk to the SynergAI team:** [synergai.com.au/consultation](https://synergai.com.au/consultation)
 
 ## Licence
 

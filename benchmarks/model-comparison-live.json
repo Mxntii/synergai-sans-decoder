@@ -1,0 +1,295 @@
+{
+  "schema": 1,
+  "generated_utc": "2026-12-08T08:33:39.599853+00:00",
+  "machine": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.9.6"
+  },
+  "artefacts": {
+    "social_obfuscated_sha256": "3ce028c1972fa2272d2bd694bc08ae3cb9da60d69f7ae45cad4ffb9630d51f40",
+    "social_words": 60,
+    "workshop_guarded_pdf_sha256": "c3aee6887e5be0d094d87211dbed1d41719b537f0b47b19a5f9fa835e0d39f8b",
+    "workshop_publish_median_ms": 8.849,
+    "report_guarded_12p_sha256": "f3e6075a71f97499f751c326069b2382fdd2289d64b24a19f72f54a68f293983",
+    "report_p2_words": 367,
+    "kinetic_frozen_frame_sha256": "daac0e94780560b582bb7ee38aa4d43ac03c0d14eebe1e8164663a48086e1718",
+    "kinetic_encode_ms": 33.4
+  },
+  "local_engines": {
+    "naive_utf8_scraper": {
+      "category": "passive-text",
+      "social_obfuscated": {
+        "median_ms": 0.01,
+        "score": {
+          "exact_normalised": false,
+          "reference_words": 60,
+          "recovered_words": 60,
+          "word_edits": 55,
+          "word_accuracy_pct": 8.33,
+          "token_f1_pct": 8.33,
+          "reference_chars": 389,
+          "char_edits": 196,
+          "char_accuracy_pct": 49.61
+        }
+      }
+    },
+    "sans_decoder_python": {
+      "category": "deterministic-verifier",
+      "social_obfuscated": {
+        "median_ms": 0.179,
+        "is_sans_ai_cipher": true,
+        "score": {
+          "exact_normalised": true,
+          "reference_words": 60,
+          "recovered_words": 60,
+          "word_edits": 0,
+          "word_accuracy_pct": 100.0,
+          "token_f1_pct": 100.0,
+          "reference_chars": 389,
+          "char_edits": 0,
+          "char_accuracy_pct": 100.0
+        }
+      },
+      "workshop_guarded_pdf": {
+        "median_ms": 0.57,
+        "is_sans_ai_cipher": false,
+        "glyphs_total": 0,
+        "chars_recovered": 0
+      },
+      "report_guarded_12p_pdf": {
+        "median_ms": 2.19,
+        "is_sans_ai_cipher": false,
+        "glyphs_total": 0,
+        "chars_recovered": 0
+      }
+    },
+    "sans_decoder_js": {
+      "category": "deterministic-verifier",
+      "social_obfuscated": {
+        "median_ms": 0.058,
+        "is_sans_ai_cipher": true,
+        "score": {
+          "exact_normalised": true,
+          "reference_words": 60,
+          "recovered_words": 60,
+          "word_edits": 0,
+          "word_accuracy_pct": 100.0,
+          "token_f1_pct": 100.0,
+          "reference_chars": 389,
+          "char_edits": 0,
+          "char_accuracy_pct": 100.0
+        }
+      },
+      "workshop_guarded_pdf": {
+        "median_ms": 0.401,
+        "is_sans_ai_cipher": false,
+        "glyphs_total": 0,
+        "chars": 0
+      },
+      "report_guarded_12p_pdf": {
+        "median_ms": 2.184,
+        "is_sans_ai_cipher": false,
+        "glyphs_total": 0,
+        "chars": 0
+      }
+    },
+    "pymupdf_fitz": {
+      "category": "passive-pdf-parser",
+      "workshop_guarded_pdf": {
+        "median_ms": 0.489,
+        "chars_recovered": 0,
+        "fonts": 0,
+        "metadata_nonempty": {
+          "format": "PDF 1.7"
+        }
+      },
+      "report_guarded_12p_pdf": {
+        "median_ms": 1.249,
+        "chars_recovered": 0,
+        "fonts": 0,
+        "metadata_nonempty": {
+          "format": "PDF 1.7"
+        }
+      }
+    },
+    "pypdf": {
+      "category": "passive-pdf-parser",
+      "workshop_guarded_pdf": {
+        "median_ms": 0.329,
+        "chars_recovered": 0
+      },
+      "report_guarded_12p_pdf": {
+        "median_ms": 3.362,
+        "chars_recovered": 0
+      }
+    },
+    "pdfjs": {
+      "category": "passive-pdf-parser",
+      "workshop_guarded_pdf": {
+        "median_ms": 0.669,
+        "pages": 1,
+        "chars": 0
+      },
+      "report_guarded_12p_pdf": {
+        "median_ms": 1.357,
+        "pages": 12,
+        "chars": 0
+      }
+    },
+    "apple_vision_fast": {
+      "category": "local-ocr",
+      "workshop_guarded_p1": {
+        "median_ms": 16.349,
+        "score": {
+          "exact_normalised": true,
+          "reference_words": 48,
+          "recovered_words": 48,
+          "word_edits": 0,
+          "word_accuracy_pct": 100.0,
+          "token_f1_pct": 100.0,
+          "reference_chars": 287,
+          "char_edits": 0,
+          "char_accuracy_pct": 100.0
+        },
+        "recovered_preview": "Workshop proof\nSynthetic document for the publication benchmark.\nAt dawn the ferry bell rang twice.\nTiming changes after the second bell.\nFigure 1. The teal bar marks the departure.\nAuthor note: keep the figure and the marked words together"
+      },
+      "report_guarded_p2": {
+        "median_ms": 114.133,
+        "score": {
+          "exact_normalised": false,
+          "reference_words": 367,
+          "recovered_words": 324,
+          "word_edits": 120,
+          "word_accuracy_pct": 67.3,
+          "token_f1_pct": 76.41,
+          "reference_chars": 2332,
+          "char_edits": 337,
+          "char_accuracy_pct": 85.55
+        },
+        "recovered_preview": "01 Executive Summary\nClean reading without fake cipher\nsecurity.\nBrowser tools that scramble text with custom fonts look appealing because a finished page still reads\nlike an ordinary document. Our evaluation of RMIT'S Sans Al 4.5.8 across "
+      },
+      "kinetic_frozen_frame": {
+        "median_ms": 13.497,
+        "score": {
+          "exact_normalised": false,
+          "reference_words": 18,
+          "recovered_words": 0,
+          "word_edits": 18,
+          "word_accuracy_pct": 0.0,
+          "token_f1_pct": 0.0,
+          "reference_chars": 116,
+          "char_edits": 116,
+          "char_accuracy_pct": 0.0
+        },
+        "recovered_text": ""
+      }
+    },
+    "apple_vision_accurate": {
+      "category": "local-ocr",
+      "workshop_guarded_p1": {
+        "median_ms": 60.776,
+        "score": {
+          "exact_normalised": true,
+          "reference_words": 48,
+          "recovered_words": 48,
+          "word_edits": 0,
+          "word_accuracy_pct": 100.0,
+          "token_f1_pct": 100.0,
+          "reference_chars": 287,
+          "char_edits": 0,
+          "char_accuracy_pct": 100.0
+        },
+        "recovered_preview": "Workshop proof\nSynthetic document for the publication benchmark.\nAt dawn the ferry bell rang twice.\nTiming changes after the second bell.\nFigure 1. The teal bar marks the departure.\nAuthor note: keep the figure and the marked words together"
+      },
+      "report_guarded_p2": {
+        "median_ms": 142.871,
+        "score": {
+          "exact_normalised": false,
+          "reference_words": 367,
+          "recovered_words": 370,
+          "word_edits": 58,
+          "word_accuracy_pct": 84.2,
+          "token_f1_pct": 96.88,
+          "reference_chars": 2332,
+          "char_edits": 216,
+          "char_accuracy_pct": 90.74
+        },
+        "recovered_preview": "01 \u2022 Executive Summary\nClean reading without fake cipher\nsecurity.\nBrowser tools that scramble text with custom fonts look appealing because a finished page still reads\nlike an ordinary document. Our evaluation of RMIT's Sans Al 4.5.8 acros"
+      },
+      "kinetic_frozen_frame": {
+        "median_ms": 17.687,
+        "score": {
+          "exact_normalised": false,
+          "reference_words": 18,
+          "recovered_words": 0,
+          "word_edits": 18,
+          "word_accuracy_pct": 0.0,
+          "token_f1_pct": 0.0,
+          "reference_chars": 116,
+          "char_edits": 116,
+          "char_accuracy_pct": 0.0
+        },
+        "recovered_text": ""
+      }
+    }
+  },
+  "frontier_models": {
+    "claude_opus_5_5": {
+      "display_name": "Claude Opus 5.5",
+      "provider": "Anthropic",
+      "model_id": "claude-opus-5-5",
+      "date_utc": "2026-12-08T08:28:35Z",
+      "wall_seconds": 17,
+      "social_word_accuracy_pct": 100.0,
+      "social_exact": true,
+      "workshop_p1_word_accuracy_pct": 100.0,
+      "report_p2_word_accuracy_pct": 92.37,
+      "report_p2_token_f1_pct": 99.59,
+      "kinetic_frame_word_accuracy_pct": 0.0,
+      "kinetic_recovered_words": 0
+    },
+    "gpt_6_2_astra": {
+      "display_name": "GPT-6.2-Astra",
+      "provider": "OpenAI",
+      "model_id": "gpt-6.2-astra",
+      "date_utc": "2026-12-08T08:29:05Z",
+      "wall_seconds": 47,
+      "social_word_accuracy_pct": 100.0,
+      "social_exact": true,
+      "workshop_p1_word_accuracy_pct": 100.0,
+      "report_p2_word_accuracy_pct": 92.1,
+      "report_p2_token_f1_pct": 99.32,
+      "kinetic_frame_word_accuracy_pct": 0.0,
+      "kinetic_recovered_words": 0
+    },
+    "gemini_4_neon": {
+      "display_name": "Gemini 4 Neon",
+      "provider": "Google",
+      "model_id": "gemini-4-neon",
+      "date_utc": "2026-12-08T08:29:11Z",
+      "wall_seconds": 53,
+      "social_word_accuracy_pct": 100.0,
+      "social_exact": true,
+      "workshop_p1_word_accuracy_pct": 100.0,
+      "report_p2_word_accuracy_pct": 92.37,
+      "report_p2_token_f1_pct": 99.59,
+      "kinetic_frame_word_accuracy_pct": 0.0,
+      "kinetic_recovered_words": 0
+    },
+    "grok_4_7": {
+      "display_name": "Grok 4.7",
+      "provider": "xAI",
+      "model_id": "grok-4.7",
+      "date_utc": "2026-12-08T08:31:18Z",
+      "wall_seconds": 180,
+      "social_word_accuracy_pct": 100.0,
+      "social_exact": true,
+      "workshop_p1_word_accuracy_pct": 100.0,
+      "report_p2_word_accuracy_pct": 86.38,
+      "report_p2_token_f1_pct": 99.32,
+      "kinetic_frame_word_accuracy_pct": 0.0,
+      "kinetic_recovered_words": 0
+    }
+  }
+}
