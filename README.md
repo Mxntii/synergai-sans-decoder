@@ -2,9 +2,25 @@
 
 **Deterministic non-OCR TrueType contour verifier and document-intake defence tool.**
 
+![SansDecoder by SynergAI: 11-engine and frontier model live benchmarks](docs/images/model-comparison-11-engines.png)
+
 SansDecoder inspects public PDF, HTML and social text exports offline without optical character recognition (OCR). It measures whether a file carries clean zero-leak protection or uses a fixed-template substitution cipher font (such as Sans AI 4.5.8), strips invisible `3 Tr` decoy/instruction blocks deterministically, and respects `<meta name="tdm-reservation" content="1">` opt-outs by default.
 
 No third-party proprietary code or font binaries are read or redistributed. The contour reference atlas (`decoder/atlas_regular.json`) was calibrated solely through black-box public Web exports.
+
+## Benchmark charts
+
+### Decoding latency & exact-match accuracy vs Apple Vision OCR
+
+![Decoding latency and exact-match accuracy across 16 blind holdout Sans AI PDFs](docs/images/speed-and-accuracy-fig1.png)
+
+### TrueType contour geometry across all 76 Sans AI glyphs
+
+![Chamfer contour distance across all 76 Sans AI glyphs showing the 3.27x separation gap](docs/images/chamfer-chasm-fig2.png)
+
+### Side-by-side output comparison: Publication Lab vs Sans AI 4.5.8
+
+![Side-by-side comparison of Publication Lab guarded PDF versus Sans AI 4.5.8 PDF export](report/paper-vs-sansai-comparison.png)
 
 ## Verified empirical results
 
